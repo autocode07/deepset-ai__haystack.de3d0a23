@@ -34,7 +34,7 @@ class LoggingTracer(Tracer):
     A simple tracer that logs the operation name and tags of a span.
     """
 
-    def __init__(self, tags_color_strings: Optional[Dict[str, str]] = None) -> None:
+    def __init__(self, tags_color_strings: Optional[Dict[str, str]]=None) ->None:
         """
         Initialize the LoggingTracer.
 
@@ -43,10 +43,10 @@ class LoggingTracer(Tracer):
             The color strings should be in the format of
             [ANSI escape codes](https://en.wikipedia.org/wiki/ANSI_escape_code#Colors).
             For example, to color the tag "haystack.component.input" in red, you would pass
-            `tags_color_strings={"haystack.component.input": "\x1b[1;31m"}`.
+            `tags_color_strings={"haystack.component.input": "[1;31m"}`.
         """
-
-        self.tags_color_strings = tags_color_strings or {}
+        """TODO: Implement this function"""
+        pass
 
     @contextlib.contextmanager
     def trace(

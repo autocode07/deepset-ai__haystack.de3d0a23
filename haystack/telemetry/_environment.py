@@ -44,14 +44,14 @@ def _has_docker_cgroup_v1() -> bool:
     return os.path.isfile(path) and any("docker" in line for line in open(path))
 
 
-def _has_docker_cgroup_v2() -> bool:
+def _has_docker_cgroup_v2() ->bool:
     """
     Check if the code is running in a Docker container using the cgroups v2 version.
 
     inspired from: https://github.com/jenkinsci/docker-workflow-plugin/blob/master/src/main/java/org/jenkinsci/plugins/docker/workflow/client/DockerClient.java
     """
-    path = "/proc/self/mountinfo"  # 'self' should be always symlinked to the actual PID
-    return os.path.isfile(path) and any("/docker/containers/" in line for line in open(path))
+    """TODO: Implement this function"""
+    pass
 
 
 def _is_containerized() -> Optional[bool]:

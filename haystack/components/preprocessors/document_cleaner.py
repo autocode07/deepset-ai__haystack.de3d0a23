@@ -156,7 +156,7 @@ class DocumentCleaner:
         """
         return normalize(form, text)
 
-    def _ascii_only(self, text: str) -> str:
+    def _ascii_only(self, text: str) ->str:
         """
         Convert the text to ASCII only.
 
@@ -166,10 +166,8 @@ class DocumentCleaner:
         :param text: Text to convert to ASCII only.
         :returns: The text in ASCII only.
         """
-
-        # First normalize the text to NFKD to separate the characters and their diacritics
-        # Then encode it to ASCII and ignore any characters that can't be encoded
-        return self._normalize_unicode(text, "NFKD").encode("ascii", "ignore").decode("utf-8")
+        """TODO: Implement this function"""
+        pass
 
     def _remove_empty_lines(self, text: str) -> str:
         """

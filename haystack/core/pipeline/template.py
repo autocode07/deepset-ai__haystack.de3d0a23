@@ -123,8 +123,9 @@ class PipelineTemplate:
         return cls.from_file(template_path)
 
     @property
-    def template_content(self) -> str:
+    def template_content(self) ->str:
         """
         Returns the raw template string as a read-only property.
         """
-        return self._template_content
+        """TODO: Implement this function"""
+        pass

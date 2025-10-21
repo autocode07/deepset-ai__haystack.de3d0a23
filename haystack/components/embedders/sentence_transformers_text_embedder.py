@@ -161,7 +161,7 @@ class SentenceTransformersTextEmbedder:
         return serialization_dict
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> "SentenceTransformersTextEmbedder":
+    def from_dict(cls, data: Dict[str, Any]) ->'SentenceTransformersTextEmbedder':
         """
         Deserializes the component from a dictionary.
 
@@ -170,13 +170,8 @@ class SentenceTransformersTextEmbedder:
         :returns:
             Deserialized component.
         """
-        init_params = data["init_parameters"]
-        if init_params.get("device") is not None:
-            init_params["device"] = ComponentDevice.from_dict(init_params["device"])
-        deserialize_secrets_inplace(init_params, keys=["token"])
-        if init_params.get("model_kwargs") is not None:
-            deserialize_hf_model_kwargs(init_params["model_kwargs"])
-        return default_from_dict(cls, data)
+        """TODO: Implement this function"""
+        pass
 
     def warm_up(self):
         """

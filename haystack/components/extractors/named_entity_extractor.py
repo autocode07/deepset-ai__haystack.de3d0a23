@@ -67,7 +67,6 @@ class NamedEntityAnnotation:
     :param score:
         Score calculated by the model.
     """
-
     entity: str
     start: int
     end: int

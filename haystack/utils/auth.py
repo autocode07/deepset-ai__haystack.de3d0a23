@@ -168,7 +168,7 @@ class TokenSecret(Secret):
 
 
 @dataclass(frozen=True)
-class EnvVarSecret(Secret):
+class EnvVarSecret():
     """
     A secret that accepts one or more environment variables.
 

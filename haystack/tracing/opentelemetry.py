@@ -18,15 +18,15 @@ class OpenTelemetrySpan(Span):
     def __init__(self, span: "opentelemetry.trace.Span") -> None:
         self._span = span
 
-    def set_tag(self, key: str, value: Any) -> None:
+    def set_tag(self, key: str, value: Any) ->None:
         """
         Set a single tag on the span.
 
         :param key: the name of the tag.
         :param value: the value of the tag.
         """
-        coerced_value = tracing_utils.coerce_tag_value(value)
-        self._span.set_attribute(key, coerced_value)
+        """TODO: Implement this function"""
+        pass
 
     def raw_span(self) -> Any:
         """

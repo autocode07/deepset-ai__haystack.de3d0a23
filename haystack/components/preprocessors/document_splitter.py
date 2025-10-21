@@ -235,20 +235,9 @@ class DocumentSplitter:
 
         return split_docs
 
-    def _split_by_character(self, doc) -> List[Document]:
-        split_at = _CHARACTER_SPLIT_BY_MAPPING[self.split_by]
-        units = doc.content.split(split_at)
-        # Add the delimiter back to all units except the last one
-        for i in range(len(units) - 1):
-            units[i] += split_at
-        text_splits, splits_pages, splits_start_idxs = self._concatenate_units(
-            units, self.split_length, self.split_overlap, self.split_threshold
-        )
-        metadata = deepcopy(doc.meta)
-        metadata["source_id"] = doc.id
-        return self._create_docs_from_splits(
-            text_splits=text_splits, splits_pages=splits_pages, splits_start_idxs=splits_start_idxs, meta=metadata
-        )
+    def _split_by_character(self, doc) ->List[Document]:
+        """TODO: Implement this function"""
+        pass
 
     def _split_by_function(self, doc) -> List[Document]:
         # the check for None is done already in the run method

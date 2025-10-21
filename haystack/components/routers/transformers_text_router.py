@@ -72,14 +72,10 @@ class TransformersTextRouter:
     ```
     """
 
-    def __init__(  # pylint: disable=too-many-positional-arguments
-        self,
-        model: str,
-        labels: Optional[List[str]] = None,
-        device: Optional[ComponentDevice] = None,
-        token: Optional[Secret] = Secret.from_env_var(["HF_API_TOKEN", "HF_TOKEN"], strict=False),
-        huggingface_pipeline_kwargs: Optional[Dict[str, Any]] = None,
-    ):
+    def __init__(self, model: str, labels: Optional[List[str]]=None, device:
+        Optional[ComponentDevice]=None, token: Optional[Secret]=Secret.
+        from_env_var(['HF_API_TOKEN', 'HF_TOKEN'], strict=False),
+        huggingface_pipeline_kwargs: Optional[Dict[str, Any]]=None):
         """
         Initializes the TransformersTextRouter component.
 
@@ -95,77 +91,35 @@ class TransformersTextRouter:
         :param huggingface_pipeline_kwargs: A dictionary of keyword arguments for initializing the Hugging Face
             text classification pipeline.
         """
-        torch_and_transformers_import.check()
+        """TODO: Implement this function"""
+        pass
 
-        self.token = token
-
-        huggingface_pipeline_kwargs = resolve_hf_pipeline_kwargs(
-            huggingface_pipeline_kwargs=huggingface_pipeline_kwargs or {},
-            model=model,
-            task="text-classification",
-            supported_tasks=["text-classification"],
-            device=device,
-            token=token,
-        )
-        self.huggingface_pipeline_kwargs = huggingface_pipeline_kwargs
-
-        if labels is None:
-            config = AutoConfig.from_pretrained(
-                huggingface_pipeline_kwargs["model"], token=huggingface_pipeline_kwargs["token"]
-            )
-            self.labels = list(config.label2id.keys())
-        else:
-            self.labels = labels
-        component.set_output_types(self, **{label: str for label in self.labels})
-
-        self.pipeline = None
-
-    def _get_telemetry_data(self) -> Dict[str, Any]:
+    def _get_telemetry_data(self) ->Dict[str, Any]:
         """
         Data that is sent to Posthog for usage analytics.
         """
-        if isinstance(self.huggingface_pipeline_kwargs["model"], str):
-            return {"model": self.huggingface_pipeline_kwargs["model"]}
-        return {"model": f"[object of type {type(self.huggingface_pipeline_kwargs['model'])}]"}
+        """TODO: Implement this function"""
+        pass
 
     def warm_up(self):
         """
         Initializes the component.
         """
-        if self.pipeline is None:
-            self.pipeline = pipeline(**self.huggingface_pipeline_kwargs)
+        """TODO: Implement this function"""
+        pass
 
-        # Verify labels from the model configuration file match provided labels
-        labels = set(self.pipeline.model.config.label2id.keys())
-        if set(self.labels) != labels:
-            raise ValueError(
-                f"The provided labels do not match the labels in the model configuration file. "
-                f"Provided labels: {self.labels}. Model labels: {labels}"
-            )
-
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) ->Dict[str, Any]:
         """
         Serializes the component to a dictionary.
 
         :returns:
             Dictionary with serialized data.
         """
-        serialization_dict = default_to_dict(
-            self,
-            labels=self.labels,
-            model=self.huggingface_pipeline_kwargs["model"],
-            huggingface_pipeline_kwargs=self.huggingface_pipeline_kwargs,
-            token=self.token.to_dict() if self.token else None,
-        )
-
-        huggingface_pipeline_kwargs = serialization_dict["init_parameters"]["huggingface_pipeline_kwargs"]
-        huggingface_pipeline_kwargs.pop("token", None)
-
-        serialize_hf_model_kwargs(huggingface_pipeline_kwargs)
-        return serialization_dict
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
-    def from_dict(cls, data: Dict[str, Any]) -> "TransformersTextRouter":
+    def from_dict(cls, data: Dict[str, Any]) ->'TransformersTextRouter':
         """
         Deserializes the component from a dictionary.
 
@@ -174,12 +128,10 @@ class TransformersTextRouter:
         :returns:
             Deserialized component.
         """
-        deserialize_secrets_inplace(data["init_parameters"], keys=["token"])
-        if data["init_parameters"].get("huggingface_pipeline_kwargs") is not None:
-            deserialize_hf_model_kwargs(data["init_parameters"]["huggingface_pipeline_kwargs"])
-        return default_from_dict(cls, data)
+        """TODO: Implement this function"""
+        pass
 
-    def run(self, text: str) -> Dict[str, str]:
+    def run(self, text: str) ->Dict[str, str]:
         """
         Routes the text strings to different connections based on a category label.
 
@@ -192,14 +144,5 @@ class TransformersTextRouter:
         :raises RuntimeError:
             If the pipeline has not been loaded because warm_up() was not called before.
         """
-        if self.pipeline is None:
-            raise RuntimeError(
-                "The component TextTransformersRouter wasn't warmed up. Run 'warm_up()' before calling 'run()'."
-            )
-
-        if not isinstance(text, str):
-            raise TypeError("TransformersTextRouter expects a str as input.")
-
-        prediction = self.pipeline([text], return_all_scores=False, function_to_apply="none")
-        label = prediction[0]["label"]
-        return {label: text}
+        """TODO: Implement this function"""
+        pass
