@@ -164,13 +164,6 @@ class ChatMessage:
         return self._name
 
     @property
-    def texts(self) -> List[str]:
-        """
-        Returns the list of all texts contained in the message.
-        """
-        return [content.text for content in self._content if isinstance(content, TextContent)]
-
-    @property
     def text(self) -> Optional[str]:
         """
         Returns the first text contained in the message.
@@ -245,31 +238,6 @@ class ChatMessage:
         :returns: A new ChatMessage instance.
         """
         return cls(_role=ChatRole.SYSTEM, _content=[TextContent(text=text)], _meta=meta or {}, _name=name)
-
-    @classmethod
-    def from_assistant(
-        cls,
-        text: Optional[str] = None,
-        meta: Optional[Dict[str, Any]] = None,
-        name: Optional[str] = None,
-        tool_calls: Optional[List[ToolCall]] = None,
-    ) -> "ChatMessage":
-        """
-        Create a message from the assistant.
-
-        :param text: The text content of the message.
-        :param meta: Additional metadata associated with the message.
-        :param tool_calls: The Tool calls to include in the message.
-        :param name: An optional name for the participant. This field is only supported by OpenAI.
-        :returns: A new ChatMessage instance.
-        """
-        content: List[ChatMessageContentT] = []
-        if text is not None:
-            content.append(TextContent(text=text))
-        if tool_calls:
-            content.extend(tool_calls)
-
-        return cls(_role=ChatRole.ASSISTANT, _content=content, _meta=meta or {}, _name=name)
 
     @classmethod
     def from_tool(
